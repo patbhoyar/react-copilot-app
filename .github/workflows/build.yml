@@ -3,10 +3,9 @@ name: Build Project
 on:
   push:
     branches:
-      - master
-      - main
-    paths-ignore: 
-      - '.github/workflows/*'
+      - todo-init
+    paths-ignore:
+      - ".github/workflows/*"
 
 jobs:
   build:
@@ -20,7 +19,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: "24"
       - name: Cache node modules
         uses: actions/cache@v3
         with:
@@ -38,6 +37,22 @@ jobs:
         with:
           name: dist
           path: dist
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: "24"
+      - name: Install dependencies
+        run: npm install
+      - name: Run tests
+        id: run-tests
+        run: npm test
+      - name: Upload Test Results
+        if: failure() && steps.run-tests.outcome == 'failure'
+        run: 'echo "Test Results: ${{ steps.run-tests.outcome }}"'
   deploy:
     needs: build
     runs-on: ubuntu-latest
