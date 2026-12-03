@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - todo-init
-    paths-ignore:
-      - ".github/workflows/*"
 
 jobs:
   build:
