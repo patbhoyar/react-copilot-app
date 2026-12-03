@@ -9,14 +9,14 @@ jest.mock("./config", () => ({
 }));
 
 describe("App Component", () => {
-  it('should display the configured app name and environment', () => {
+  it("should display the configured app name and environment", () => {
     render(<App />);
 
     const heading = screen.getByRole("heading", {
       name: "Test App -- test!!!!",
     });
     expect(heading).toBeTruthy();
-    expect(heading.textContent).toBe("Test App -- test!!!!");
+    expect(heading.textContent).toBe("Test app -- test!!!!");
   });
 
   it("should render the text in an h1 element", () => {

@@ -36,6 +36,7 @@ jobs:
           name: dist
           path: dist
   test:
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
@@ -52,7 +53,7 @@ jobs:
         if: failure() && steps.run-tests.outcome == 'failure'
         run: 'echo "Test Results: ${{ steps.run-tests.outcome }}"'
   deploy:
-    needs: build
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - name: Download Artifacts
