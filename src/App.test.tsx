@@ -16,7 +16,7 @@ describe("App Component", () => {
       name: "Test App -- test!!!!",
     });
     expect(heading).toBeTruthy();
-    expect(heading.textContent).toBe("Test app -- test!!!!");
+    expect(heading.textContent).toBe("Test App -- test!!!!");
   });
 
   it("should render the text in an h1 element", () => {
