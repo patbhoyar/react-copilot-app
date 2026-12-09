@@ -1,0 +1,16 @@
+name: 'Cache Dependencies'
+description: 
+  Caches dependencies for Node.js projects to speed up build times.
+runs:
+  using: 'composite'
+  steps:
+    - name: Cache node modules
+      id: cache-node-modules
+      uses: actions/cache@v3
+      with:
+        path: node_modules
+        key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+    - name: Install dependencies
+      if: steps.cache-node-modules.outputs.cache-hit != 'true'
+      run: npm install
+      shell: bash
