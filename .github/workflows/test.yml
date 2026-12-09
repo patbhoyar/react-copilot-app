@@ -3,6 +3,8 @@ on: workflow_call
 jobs:
   test:
     runs-on: ubuntu-latest
+    container:
+      image: node:24
     steps:
       - uses: actions/checkout@v3
       - name: Set up Node.js
